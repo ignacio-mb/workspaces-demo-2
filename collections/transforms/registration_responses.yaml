@@ -1,0 +1,57 @@
+created_at: '2026-06-22T14:39:09.466489Z'
+creator_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+description: One row per answer a registrant gave to a custom question. Multi-select answers are expanded to one row per choice so each stays filterable. Question text and answer decoded from the raw key/JSON storage; event context joined in via reg_id.
+entity_id: lFWfsL54J3hx6bWbkMttl
+name: registration_responses
+owner_user_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+source:
+  query:
+    database: Dirty Warehouse
+    stages:
+    - native: |
+        WITH expanded AS (
+          SELECT
+            cr.reg_id,
+            cf.question,
+            cf.field_type,
+            NULLIF(btrim(elem ->> 'value'), '')                            AS answer
+          FROM events.evt_custom_responses cr
+          JOIN events.evt_custom_fields cf ON cf.field_key = cr.field_key
+          CROSS JOIN LATERAL (
+            SELECT CASE
+                     WHEN json_typeof(cr.answer::json) = 'array' THEN cr.answer::json
+                     ELSE json_build_array(cr.answer::json)
+                   END AS arr
+          ) norm
+          CROSS JOIN LATERAL json_array_elements(norm.arr) AS elem
+          WHERE NULLIF(btrim(cr.answer), '') IS NOT NULL
+            AND lower(btrim(cr.answer)) <> 'null'
+        )
+        SELECT
+          ex.reg_id,
+          r.event_id,
+          r.event_title,
+          r.event_category,
+          r.person_uid,
+          r.company_tier,
+          ex.question,
+          ex.field_type,
+          ex.answer
+        FROM expanded ex
+        LEFT JOIN analytics.registrations r ON r.reg_id = ex.reg_id
+        WHERE ex.answer IS NOT NULL
+        ORDER BY ex.reg_id, ex.question
+      lib/type: mbql.stage/native
+    lib/type: mbql/query
+  type: query
+source_database_id: Dirty Warehouse
+tags: []
+target:
+  database: Dirty Warehouse
+  name: registration_responses
+  schema: analytics
+  type: table
+serdes/meta:
+- id: lFWfsL54J3hx6bWbkMttl
+  label: registration_responses
+  model: Transform

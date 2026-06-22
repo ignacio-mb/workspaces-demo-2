@@ -1,0 +1,66 @@
+created_at: '2026-06-22T14:35:12.009616Z'
+creator_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+description: One row per live event (soft-deleted excluded). Category decoded, venue split out, start dates normalized, capacity/published cleaned.
+entity_id: 1wyMOAv0oP-aWkBAWEdjo
+name: events
+owner_user_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+source:
+  query:
+    database: Dirty Warehouse
+    stages:
+    - native: |
+        WITH src AS (
+          SELECT
+            event_id,
+            NULLIF(btrim(title), '')                                       AS title,
+            category_code,
+            NULLIF(btrim(venue::json ->> 'name'), '')                      AS venue_name,
+            NULLIF(btrim(venue::json ->> 'city'), '')                      AS venue_city,
+            NULLIF(btrim(venue::json ->> 'country'), '')                   AS venue_country,
+            NULLIF(btrim(starts_at), '')                                   AS starts_raw,
+            NULLIF(btrim(capacity), '')                                    AS capacity_raw,
+            lower(btrim(is_published))                                     AS pub_raw,
+            NULLIF(lower(btrim(host_email)), '')                           AS host_raw
+          FROM events.evt_events
+          WHERE _deleted = false
+        )
+        SELECT
+          event_id,
+          title,
+          category_code,
+          cat.label                                                        AS category,
+          venue_name,
+          venue_city,
+          venue_country,
+          CASE
+            WHEN starts_raw ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T'      THEN starts_raw::timestamptz
+            WHEN starts_raw ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'      THEN to_date(starts_raw, 'YYYY-MM-DD')::timestamptz
+            WHEN starts_raw ~ '^[0-9]{4}/[0-9]{2}/[0-9]{2}$'      THEN to_date(starts_raw, 'YYYY/MM/DD')::timestamptz
+            WHEN starts_raw ~ '^[0-9]{2}/[0-9]{2}/[0-9]{4}$'      THEN to_date(starts_raw, 'MM/DD/YYYY')::timestamptz
+            WHEN starts_raw ~* '^[0-9]{2}-[A-Za-z]{3}-[0-9]{4}$'  THEN to_date(starts_raw, 'DD-Mon-YYYY')::timestamptz
+            ELSE NULL
+          END                                                              AS starts_at,
+          CASE WHEN capacity_raw ~ '^[0-9]+$' THEN capacity_raw::int ELSE NULL END AS capacity,
+          CASE
+            WHEN pub_raw IN ('y','yes','true','1') THEN true
+            WHEN pub_raw IN ('n','no','false','0') THEN false
+            ELSE NULL
+          END                                                              AS is_published,
+          CASE WHEN host_raw IN ('-', 'n/a', 'null') THEN NULL ELSE host_raw END AS host_email
+        FROM src
+        LEFT JOIN events.evt_categories cat ON cat.code = src.category_code
+        ORDER BY event_id
+      lib/type: mbql.stage/native
+    lib/type: mbql/query
+  type: query
+source_database_id: Dirty Warehouse
+tags: []
+target:
+  database: Dirty Warehouse
+  name: events
+  schema: analytics
+  type: table
+serdes/meta:
+- id: 1wyMOAv0oP-aWkBAWEdjo
+  label: events
+  model: Transform

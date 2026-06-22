@@ -1,0 +1,53 @@
+name: Check-in rate by event category
+description: Share of registrants who checked in, by event category.
+entity_id: ANi5zu2Su2Sl8WzKCobS8
+created_at: '2026-06-22T14:44:55.174858Z'
+creator_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+display: bar
+collection_id: BEPv5k7ZTjX45srgofvYA
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Dirty Warehouse
+  stages:
+  - aggregation:
+    - - share
+      - name: Check-in rate
+      - - =
+        - {}
+        - - field
+          - {}
+          - - Dirty Warehouse
+            - analytics
+            - registrations
+            - checked_in
+        - true
+    breakout:
+    - - field
+      - {}
+      - - Dirty Warehouse
+        - analytics
+        - registrations
+        - event_category
+    source-table:
+    - Dirty Warehouse
+    - analytics
+    - registrations
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  column_settings:
+    '["name","Check-in rate"]':
+      decimals: 0
+      number_style: percent
+  graph.dimensions:
+  - event_category
+  graph.metrics:
+  - Check-in rate
+card_schema: 23
+serdes/meta:
+- id: ANi5zu2Su2Sl8WzKCobS8
+  label: check_in_rate_by_event_category
+  model: Card
+metabase_version: v1.0.0-workspace-dev-instance-poc (07b93cf)
+type: question

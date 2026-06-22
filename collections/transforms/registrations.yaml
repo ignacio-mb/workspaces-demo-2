@@ -1,0 +1,62 @@
+created_at: '2026-06-22T14:38:13.20784Z'
+creator_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+description: One row per registration (the central table). status normalized to going/waitlist/cancelled; checked_in as true/false (no check-in record = false); registered_at parsed. Readable person/company/event columns alongside ids for joining. lead_days = days between registering and the event.
+entity_id: 1BOxrXm6RaahCJo_U6Rbh
+name: registrations
+owner_user_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+source:
+  query:
+    database: Dirty Warehouse
+    stages:
+    - native: |
+        WITH reg AS (
+          SELECT
+            reg_id,
+            event_id,
+            person_ref                                                     AS person_uid,
+            CASE
+              WHEN btrim(registered_at) ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'     THEN to_date(btrim(registered_at), 'YYYY-MM-DD')
+              WHEN btrim(registered_at) ~ '^[0-9]{2}/[0-9]{2}/[0-9]{4}$'     THEN to_date(btrim(registered_at), 'MM/DD/YYYY')
+              WHEN btrim(registered_at) ~* '^[0-9]{2}-[A-Za-z]{3}-[0-9]{4}$'  THEN to_date(btrim(registered_at), 'DD-Mon-YYYY')
+              ELSE NULL
+            END                                                            AS registered_at,
+            lower(btrim(status))                                           AS status,
+            CASE WHEN lower(btrim(checked_in)) IN ('1', 'y', 'yes', 'true') THEN true ELSE false END AS checked_in
+          FROM events.evt_registrations
+        )
+        SELECT
+          reg.reg_id,
+          reg.event_id,
+          reg.person_uid,
+          p.company_id,
+          reg.registered_at,
+          reg.status,
+          reg.checked_in,
+          (reg.status = 'going' AND reg.checked_in)                        AS attended,
+          p.full_name                                                      AS person_name,
+          p.company_name,
+          p.company_tier,
+          p.lifecycle_stage,
+          e.title                                                          AS event_title,
+          e.category                                                       AS event_category,
+          e.venue_city                                                     AS event_city,
+          e.starts_at                                                      AS event_starts_at,
+          (e.starts_at::date - reg.registered_at)                          AS lead_days
+        FROM reg
+        LEFT JOIN analytics.people p ON p.person_uid = reg.person_uid
+        LEFT JOIN analytics.events e ON e.event_id   = reg.event_id
+        ORDER BY reg.registered_at, reg.reg_id
+      lib/type: mbql.stage/native
+    lib/type: mbql/query
+  type: query
+source_database_id: Dirty Warehouse
+tags: []
+target:
+  database: Dirty Warehouse
+  name: registrations
+  schema: analytics
+  type: table
+serdes/meta:
+- id: 1BOxrXm6RaahCJo_U6Rbh
+  label: registrations
+  model: Transform
