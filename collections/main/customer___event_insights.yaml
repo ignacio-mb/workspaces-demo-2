@@ -1,0 +1,10 @@
+name: Customer & Event Insights
+description: 'Clean registration/event model: dashboard, metrics and reusable filters built on the analytics tables.'
+entity_id: BEPv5k7ZTjX45srgofvYA
+slug: customer___event_insights
+created_at: '2026-06-22T14:42:30.433968Z'
+serdes/meta:
+- id: BEPv5k7ZTjX45srgofvYA
+  label: customer___event_insights
+  model: Collection
+is_remote_synced: true

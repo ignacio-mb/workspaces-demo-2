@@ -1,0 +1,58 @@
+name: Top events by registrations
+description: The ten events with the most registrations.
+entity_id: 6skhvm0nMWJMPIkiwkx6J
+created_at: '2026-06-22T14:45:11.542194Z'
+creator_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+display: row
+collection_id: BEPv5k7ZTjX45srgofvYA
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Dirty Warehouse
+  stages:
+  - aggregation:
+    - - count
+      - name: Registrations
+        lib/uuid: bfdded3c-30aa-42af-a9d3-95980ab1068c
+    breakout:
+    - - field
+      - {}
+      - - Dirty Warehouse
+        - analytics
+        - registrations
+        - event_title
+    filters:
+    - - not-null
+      - {}
+      - - field
+        - {}
+        - - Dirty Warehouse
+          - analytics
+          - registrations
+          - event_title
+    limit: 10
+    order-by:
+    - - desc
+      - {}
+      - - aggregation
+        - {}
+        - bfdded3c-30aa-42af-a9d3-95980ab1068c
+    source-table:
+    - Dirty Warehouse
+    - analytics
+    - registrations
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  column_settings: null
+  graph.dimensions:
+  - event_title
+  graph.metrics:
+  - Registrations
+card_schema: 23
+serdes/meta:
+- id: 6skhvm0nMWJMPIkiwkx6J
+  label: top_events_by_registrations
+  model: Card
+metabase_version: v1.0.0-workspace-dev-instance-poc (07b93cf)
+type: question

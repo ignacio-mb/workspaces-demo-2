@@ -1,0 +1,326 @@
+name: Customer & Event Insights
+description: Who registers, for which events, and what they tell us — built on the clean analytics tables.
+entity_id: 7hQi3gb-ZKm7J2XY7pI4F
+created_at: '2026-06-22T14:47:26.541621Z'
+creator_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+collection_id: BEPv5k7ZTjX45srgofvYA
+parameters: []
+serdes/meta:
+- id: 7hQi3gb-ZKm7J2XY7pI4F
+  label: customer___event_insights
+  model: Dashboard
+dashcards:
+- entity_id: kZ6UI9Z0_mypWcEYWnRc7
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 0
+  col: 0
+  size_x: 24
+  size_y: 1
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+    text: Overview
+    virtual_card:
+      display: heading
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: kZ6UI9Z0_mypWcEYWnRc7
+    model: DashboardCard
+- entity_id: -K712WIpsSNTEdGkBMibh
+  card_id: y57FXEeGmY64CtcnLMLID
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 1
+  col: 0
+  size_x: 8
+  size_y: 3
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: -K712WIpsSNTEdGkBMibh
+    model: DashboardCard
+- entity_id: JrxxVL_jsdQk1FvhCDdtb
+  card_id: HQB5gPn1VvX1sqZuiablC
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 1
+  col: 8
+  size_x: 8
+  size_y: 3
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: JrxxVL_jsdQk1FvhCDdtb
+    model: DashboardCard
+- entity_id: Gc9xWyYbHXduhGNFc79ct
+  card_id: GS_xHu-8gv80MIuMJF4_i
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 1
+  col: 16
+  size_x: 8
+  size_y: 3
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: Gc9xWyYbHXduhGNFc79ct
+    model: DashboardCard
+- entity_id: nDYgYSBaPKPeKo6udhiRR
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 4
+  col: 0
+  size_x: 24
+  size_y: 1
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+    text: Registrations
+    virtual_card:
+      display: heading
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: nDYgYSBaPKPeKo6udhiRR
+    model: DashboardCard
+- entity_id: J2Q2MN_cCzjO2J9hdfKUO
+  card_id: -UZR7RYEVlLJPMg6O4mN9
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 5
+  col: 0
+  size_x: 16
+  size_y: 6
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: J2Q2MN_cCzjO2J9hdfKUO
+    model: DashboardCard
+- entity_id: Gu4YTr5QBiX0pcRP5BwX4
+  card_id: _WMidUtE2F9h0CGCs1fNv
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 5
+  col: 16
+  size_x: 8
+  size_y: 6
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: Gu4YTr5QBiX0pcRP5BwX4
+    model: DashboardCard
+- entity_id: ZE7j29lBxz2SVdax5kZQo
+  card_id: By2gEu6CUOPtlIXWw3v6j
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 11
+  col: 0
+  size_x: 8
+  size_y: 6
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: ZE7j29lBxz2SVdax5kZQo
+    model: DashboardCard
+- entity_id: Da3AdwzxAWJl087OTkgKy
+  card_id: MktWNuqiKudTLi7ETF8tT
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 11
+  col: 8
+  size_x: 8
+  size_y: 6
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: Da3AdwzxAWJl087OTkgKy
+    model: DashboardCard
+- entity_id: n1PExhwk9E9OlX0NeMph2
+  card_id: nLwt6c03S0qhvkwk2yzEs
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 11
+  col: 16
+  size_x: 8
+  size_y: 6
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: n1PExhwk9E9OlX0NeMph2
+    model: DashboardCard
+- entity_id: s_H5LfkVLjMuH0_ff3uyb
+  card_id: 6skhvm0nMWJMPIkiwkx6J
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 17
+  col: 0
+  size_x: 12
+  size_y: 8
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: s_H5LfkVLjMuH0_ff3uyb
+    model: DashboardCard
+- entity_id: Cbe4fGZVK7bYOrpLzUOlk
+  card_id: ANi5zu2Su2Sl8WzKCobS8
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 17
+  col: 12
+  size_x: 12
+  size_y: 8
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: Cbe4fGZVK7bYOrpLzUOlk
+    model: DashboardCard
+- entity_id: h4m9u5jaDahJYQoeHjEkt
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 25
+  col: 0
+  size_x: 24
+  size_y: 1
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+    text: What registrants told us
+    virtual_card:
+      display: heading
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: h4m9u5jaDahJYQoeHjEkt
+    model: DashboardCard
+- entity_id: wWlM4BQkXV--GH_fZ14BD
+  card_id: nYoliTM3pvQmxuCt8T9yt
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 26
+  col: 0
+  size_x: 8
+  size_y: 6
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: wWlM4BQkXV--GH_fZ14BD
+    model: DashboardCard
+- entity_id: _Mq7s15AfSDatJ4Ky1u5Z
+  card_id: PcOGDilyaIIWUQoYB1SlG
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 26
+  col: 8
+  size_x: 8
+  size_y: 6
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: _Mq7s15AfSDatJ4Ky1u5Z
+    model: DashboardCard
+- entity_id: 8ZMfica4_O7QF1cRK2DRk
+  card_id: 22f71_7vfqvB0xOCG85HV
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 26
+  col: 16
+  size_x: 8
+  size_y: 6
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: 8ZMfica4_O7QF1cRK2DRk
+    model: DashboardCard
+- entity_id: ZGTl9ANTGJE6qBED-681u
+  card_id: 0EWyTHhTVJshLtngNBfdc
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 32
+  col: 0
+  size_x: 12
+  size_y: 6
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: ZGTl9ANTGJE6qBED-681u
+    model: DashboardCard
+- entity_id: c8j2Ir9liougnmbezvNuf
+  card_id: NoYFwG4mtpEeMsDAm-7BA
+  created_at: '2026-06-22T14:47:27.346964Z'
+  row: 32
+  col: 12
+  size_x: 12
+  size_y: 6
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: 7hQi3gb-ZKm7J2XY7pI4F
+    model: Dashboard
+  - id: c8j2Ir9liougnmbezvNuf
+    model: DashboardCard
+tabs: []
+width: fixed

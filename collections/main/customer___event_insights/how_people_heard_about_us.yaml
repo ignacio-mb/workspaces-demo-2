@@ -1,0 +1,51 @@
+name: How people heard about us
+description: Marketing channel registrants came from.
+entity_id: nYoliTM3pvQmxuCt8T9yt
+created_at: '2026-06-22T14:45:27.491818Z'
+creator_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+display: bar
+collection_id: BEPv5k7ZTjX45srgofvYA
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Dirty Warehouse
+  stages:
+  - aggregation:
+    - - count
+      - name: Responses
+    breakout:
+    - - field
+      - {}
+      - - Dirty Warehouse
+        - analytics
+        - registration_responses
+        - answer
+    filters:
+    - - =
+      - {}
+      - - field
+        - {}
+        - - Dirty Warehouse
+          - analytics
+          - registration_responses
+          - question
+      - How did you hear about us?
+    source-table:
+    - Dirty Warehouse
+    - analytics
+    - registration_responses
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  column_settings: null
+  graph.dimensions:
+  - answer
+  graph.metrics:
+  - Responses
+card_schema: 23
+serdes/meta:
+- id: nYoliTM3pvQmxuCt8T9yt
+  label: how_people_heard_about_us
+  model: Card
+metabase_version: v1.0.0-workspace-dev-instance-poc (07b93cf)
+type: question

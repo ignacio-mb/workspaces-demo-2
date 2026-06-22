@@ -1,0 +1,60 @@
+created_at: '2026-06-22T14:37:16.642568Z'
+creator_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+description: 'One row per event attendee, enriched from CRM (matched by email): company, tier, region, lifecycle stage, lead source, subscription. Names/emails cleaned; contact_id & company_id kept for joins.'
+entity_id: tpYMnlT7TEVEaEV3UfLEa
+name: people
+owner_user_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+source:
+  query:
+    database: Dirty Warehouse
+    stages:
+    - native: |
+        WITH contacts AS (
+          SELECT DISTINCT ON (lower(btrim(email_address)))
+            lower(btrim(email_address)) AS email_key,
+            contact_id, company_id, lifecycle_code, lead_source, subscribed
+          FROM crm.crm_contacts
+          WHERE is_deleted = 0 AND NULLIF(btrim(email_address), '') IS NOT NULL
+          ORDER BY lower(btrim(email_address)), lifecycle_code DESC, contact_id
+        )
+        SELECT
+          p.uid                                                            AS person_uid,
+          initcap(btrim(regexp_replace(p.full_name, '\s+', ' ', 'g')))     AS full_name,
+          lower(NULLIF(btrim(p.email), ''))                                AS email,
+          CASE WHEN lower(btrim(p.phone)) IN ('n/a', '-', 'null', '') THEN NULL ELSE btrim(p.phone) END AS phone,
+          CASE
+            WHEN btrim(p.created) ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T'     THEN (btrim(p.created))::timestamptz::date
+            WHEN btrim(p.created) ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'     THEN to_date(btrim(p.created), 'YYYY-MM-DD')
+            WHEN btrim(p.created) ~ '^[0-9]{2}/[0-9]{2}/[0-9]{4}$'     THEN to_date(btrim(p.created), 'MM/DD/YYYY')
+            WHEN btrim(p.created) ~* '^[0-9]{2}-[A-Za-z]{3}-[0-9]{4}$'  THEN to_date(btrim(p.created), 'DD-Mon-YYYY')
+            ELSE NULL
+          END                                                              AS first_seen,
+          c.contact_id,
+          c.company_id,
+          co.name                                                          AS company_name,
+          NULLIF(btrim(co.tier), '')                                       AS company_tier,
+          co.region                                                        AS company_region,
+          ls.stage                                                         AS lifecycle_stage,
+          c.lead_source,
+          CASE lower(btrim(c.subscribed))
+            WHEN 'y' THEN 'subscribed' WHEN 'n' THEN 'not subscribed' WHEN 'unsub' THEN 'unsubscribed' ELSE NULL
+          END                                                              AS subscription_status
+        FROM events.evt_people p
+        LEFT JOIN contacts c                       ON c.email_key = lower(btrim(p.email))
+        LEFT JOIN crm.crm_companies co             ON co.company_id = c.company_id
+        LEFT JOIN crm.crm_lifecycle_stages ls      ON ls.code = c.lifecycle_code
+        ORDER BY person_uid
+      lib/type: mbql.stage/native
+    lib/type: mbql/query
+  type: query
+source_database_id: Dirty Warehouse
+tags: []
+target:
+  database: Dirty Warehouse
+  name: people
+  schema: analytics
+  type: table
+serdes/meta:
+- id: tpYMnlT7TEVEaEV3UfLEa
+  label: people
+  model: Transform

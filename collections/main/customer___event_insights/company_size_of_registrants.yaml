@@ -1,0 +1,51 @@
+name: Company size of registrants
+description: How big are the companies registrants come from.
+entity_id: PcOGDilyaIIWUQoYB1SlG
+created_at: '2026-06-22T14:45:28.997952Z'
+creator_id: api-key-user-8fc52895-d734-4f7c-9d6d-8248cc3f7e5a@api-key.invalid
+display: bar
+collection_id: BEPv5k7ZTjX45srgofvYA
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Dirty Warehouse
+  stages:
+  - aggregation:
+    - - count
+      - name: Responses
+    breakout:
+    - - field
+      - {}
+      - - Dirty Warehouse
+        - analytics
+        - registration_responses
+        - answer
+    filters:
+    - - =
+      - {}
+      - - field
+        - {}
+        - - Dirty Warehouse
+          - analytics
+          - registration_responses
+          - question
+      - Company size
+    source-table:
+    - Dirty Warehouse
+    - analytics
+    - registration_responses
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  column_settings: null
+  graph.dimensions:
+  - answer
+  graph.metrics:
+  - Responses
+card_schema: 23
+serdes/meta:
+- id: PcOGDilyaIIWUQoYB1SlG
+  label: company_size_of_registrants
+  model: Card
+metabase_version: v1.0.0-workspace-dev-instance-poc (07b93cf)
+type: question
